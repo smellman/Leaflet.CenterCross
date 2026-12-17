@@ -30,7 +30,7 @@ or load the modules with an import map.
   {
     "imports": {
       "leaflet": "https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.js",
-      "leaflet-center-cross": "https://unpkg.com/leaflet-center-cross@0.1.0/dist/leaflet.CenterCross.esm.js"
+      "leaflet-center-cross": "https://unpkg.com/leaflet-center-cross@0.2.0/dist/leaflet.CenterCross.esm.js"
     }
   }
 </script>
@@ -54,7 +54,7 @@ Include javascript after Leaflet.
 
 ```html
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet-center-cross@0.1.0/dist/leaflet.CenterCross.js"></script>
+<script src="https://unpkg.com/leaflet-center-cross@0.2.0/dist/leaflet.CenterCross.js"></script>
 ```
 
 Add follow code:
@@ -129,4 +129,9 @@ pnpm install
 pnpm run build
 ```
 
-Run the build after changing `src`, and commit the updated `dist`. The pages in `example` use the files in `dist`. Open them through a local web server, because browsers don't load modules from `file://`.
+The build writes to `dist`, which is not committed. The pages in `example` use the files in `dist`, so run the build first. Open them through a local web server, because browsers don't load modules from `file://`.
+
+## Release
+
+1. Update `version` in `package.json` and the unpkg URLs in this file, and merge the change into `master`.
+2. Push a tag with the same version, such as `v0.2.0`. The [release workflow](.github/workflows/release.yml) publishes it to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
