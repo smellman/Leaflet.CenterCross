@@ -134,4 +134,5 @@ The build writes to `dist`, which is not committed. The pages in `example` use t
 ## Release
 
 1. Update `version` in `package.json` and the unpkg URLs in this file, and merge the change into `master`.
-2. Push a tag with the same version, such as `v0.2.0`. The [release workflow](.github/workflows/release.yml) publishes it to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
+2. Push a tag with the same version, such as `v0.2.0`. The [release workflow](.github/workflows/release.yml) stages it on npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
+3. Approve the version in the "Staged Packages" tab on npmjs.com, or with `npm stage approve <stage-id>`. It is public only after this [approval](https://docs.npmjs.com/staged-publishing), which needs 2FA.
