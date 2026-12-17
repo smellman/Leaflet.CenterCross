@@ -1,23 +1,37 @@
 {
   "name": "leaflet-center-cross",
-  "version": "0.0.8",
+  "version": "0.1.0",
   "description": "a plugin that adds cross image on center to Leaflet powered maps",
-  "devDependencies": {
-    "jake": "~8.0.15",
-    "jshint": "^2.10.2",
-    "leaflet": "^1.3.1",
-    "uglify-js": "^3.3.24"
+  "type": "module",
+  "main": "./dist/leaflet.CenterCross.esm.js",
+  "exports": {
+    ".": "./dist/leaflet.CenterCross.esm.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
   },
-  "main": "dist/leaflet.CenterCross.js",
-  "directories": {
-    "example": "examples"
-  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "./src/global.js",
+    "./dist/leaflet.CenterCross.js",
+    "./dist/leaflet.CenterCross-src.js"
+  ],
   "scripts": {
-    "build": "jake"
+    "build": "rolldown --config",
+    "prepublishOnly": "pnpm run build"
   },
+  "peerDependencies": {
+    "leaflet": "^1.9.4 || ^2.0.0-beta.6"
+  },
+  "devDependencies": {
+    "rolldown": "^1.5.0"
+  },
+  "packageManager": "pnpm@12.21.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/smellman/Leaflet.CenterCross.git"
+    "url": "git+https://github.com/smellman/Leaflet.CenterCross.git"
   },
   "keywords": [
     "maps",
@@ -25,6 +39,5 @@
     "client"
   ],
   "author": "Taro Matsuzawa",
-  "license": "BSD-2-Clause",
-  "readmeFilename": "README.md"
+  "license": "BSD-2-Clause"
 }

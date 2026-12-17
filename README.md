@@ -6,66 +6,106 @@ Original program is developed by Geospatial Information Authority of Japan.
 
 https://github.com/gsi-cyberjapan/gsimaps
 
-Structure and build scripts are based Leaflet.draw.
+# Supported Leaflet versions
 
-https://github.com/Leaflet/Leaflet.draw
+|Leaflet|API|Build|
+|-------|---|-----|
+|2.0 (2.0.0-beta.6 or later)|`new CenterCross()`, `new CenterCrossControl()`|`dist/leaflet.CenterCross.esm.js`|
+|1.9 (1.9.4 or later)|`L.centerCross()`, `L.control.centerCross()`|`dist/leaflet.CenterCross.js`|
 
 # How to use
 
-include javascript.
+## Leaflet 2
 
-```html
-<script src="https://unpkg.com/leaflet-center-cross@0.0.8/dist/leaflet.CenterCross.js"></script>
+Install from npm
+
+```
+pnpm add leaflet@2.0.0-beta.6 leaflet-center-cross
 ```
 
-add follow code:
+or load the modules with an import map.
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "leaflet": "https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.js",
+      "leaflet-center-cross": "https://unpkg.com/leaflet-center-cross@0.1.0/dist/leaflet.CenterCross.esm.js"
+    }
+  }
+</script>
+```
+
+Add follow code:
+
+```javascript
+import {LeafletMap} from 'leaflet';
+import {CenterCrossControl} from 'leaflet-center-cross';
+
+const map = new LeafletMap('map', {center: [-37.7772, 175.2756], zoom: 15});
+new CenterCrossControl().addTo(map);
+```
+
+If your page uses the global build of Leaflet 2 (`leaflet-global.js`), load `dist/leaflet.CenterCross.js` after it and use `new L.CenterCross()` and `new L.CenterCrossControl()`.
+
+## Leaflet 1.9
+
+Include javascript after Leaflet.
+
+```html
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-center-cross@0.1.0/dist/leaflet.CenterCross.js"></script>
+```
+
+Add follow code:
 
 ```javascript
 var control = L.control.centerCross();
 map.addControl(control);
 ```
 
-# Control.centerCross
+## Upgrading from 0.0.x
+
+`import 'leaflet-center-cross'` no longer adds the plugin to the global `L`. Import the classes instead, or import the script build, which needs a global `L`:
+
+```javascript
+import 'leaflet-center-cross/dist/leaflet.CenterCross.js';
+```
+
+# CenterCrossControl
 
 CenterCross control provides toggle switch of center cross.
 
 ```javascript
-var control = L.control.centerCross({show: true, position: "topright"});
-map.addControl(control);
+// Leaflet 2
+new CenterCrossControl({show: true, position: 'topright'}).addTo(map);
+
+// Leaflet 1.9
+L.control.centerCross({show: true, position: 'topright'}).addTo(map);
 ```
 
-## Creation
-
-|Factory|Description|
-|-------|-----------|
-|L.control.centerCross(<[Control.CenterCross options](#control_centercross_options)> *options?*)|Create a center cross control.|
-
-## <a name="control_centercross_options"> Options
+## Options
 
 |Option|Type|Default|Description|
 |------|----|-------|-----------|
-|position|String|'topleft|See [Control Positions](http://leafletjs.com/reference.html#control-positions)|
-|toggleText|String|'C'|control's text|
+|position|String|'topleft'|See [Control Positions](https://leafletjs.com/reference.html#control-position)|
+|toggleText|String|'C'|control's text (HTML)|
 |toggleTitle|String|'Toggle Center Cross'|control's title, show on mouse over in control like tooltip|
-|show|Boolean|false|If true, show center cross when addControl|
+|show|Boolean|false|If true, show center cross when the control is added|
 
-
-# centerCross
+# CenterCross
 
 Used to put center cross object in center of the map.
 
 ```javascript
-var centerCross = L.centerCross();
-map.addLayer(centerCross);
+// Leaflet 2
+new CenterCross().addTo(map);
+
+// Leaflet 1.9
+L.centerCross().addTo(map);
 ```
 
-## Creation
-
-|Factory|Description|
-|-------|-----------|
-|L.centerCross(<[CenterCross options](#centercross_options)> *options?*)|Creates a center cross object.|
-
-## <a name="centercross_options"> Options
+## Options
 
 |Option|Type|Default|Description|
 |------|----|-------|-----------|
@@ -73,8 +113,20 @@ map.addLayer(centerCross);
 
 ## Methods
 
+It also has the methods of [Layer](https://leafletjs.com/reference.html#layer), such as `addTo` and `remove`.
+
 |Method|Returns|Description|
 |------|-------|-----------|
-|addTo(<[Map ](http://leafletjs.com/reference.html#map-class)> *map*)|this|Adds center cross to the map.|
-|getVisible()|Boolean|Reterns true if center cross shows in the map.|
+|getVisible()|Boolean|Returns true if center cross shows in the map.|
 |setVisible(< Boolean > *on*)|this|Updates visible status|
+
+# Development
+
+This project uses [pnpm](https://pnpm.io/) and [Rolldown](https://rolldown.rs/).
+
+```
+pnpm install
+pnpm run build
+```
+
+Run the build after changing `src`, and commit the updated `dist`. The pages in `example` use the files in `dist`. Open them through a local web server, because browsers don't load modules from `file://`.
