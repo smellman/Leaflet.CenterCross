@@ -1,6 +1,6 @@
 {
   "name": "leaflet-center-cross",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "a plugin that adds cross image on center to Leaflet powered maps",
   "type": "module",
   "main": "./dist/leaflet.CenterCross.esm.js",

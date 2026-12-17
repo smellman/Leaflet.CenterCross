@@ -30,7 +30,7 @@ or load the modules with an import map.
   {
     "imports": {
       "leaflet": "https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.js",
-      "leaflet-center-cross": "https://unpkg.com/leaflet-center-cross@0.1.0/dist/leaflet.CenterCross.esm.js"
+      "leaflet-center-cross": "https://unpkg.com/leaflet-center-cross@0.2.0/dist/leaflet.CenterCross.esm.js"
     }
   }
 </script>
@@ -54,7 +54,7 @@ Include javascript after Leaflet.
 
 ```html
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet-center-cross@0.1.0/dist/leaflet.CenterCross.js"></script>
+<script src="https://unpkg.com/leaflet-center-cross@0.2.0/dist/leaflet.CenterCross.js"></script>
 ```
 
 Add follow code:
