@@ -129,9 +129,9 @@ pnpm install
 pnpm run build
 ```
 
-Run the build after changing `src`, and commit the updated `dist`. The pages in `example` use the files in `dist`. Open them through a local web server, because browsers don't load modules from `file://`.
+The build writes to `dist`, which is not committed. The pages in `example` use the files in `dist`, so run the build first. Open them through a local web server, because browsers don't load modules from `file://`.
 
 ## Release
 
-1. Update `version` in `package.json` and the unpkg URLs in this file, run the build, and merge the change into `master`.
+1. Update `version` in `package.json` and the unpkg URLs in this file, and merge the change into `master`.
 2. Push a tag with the same version, such as `v0.2.0`. The [release workflow](.github/workflows/release.yml) publishes it to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).

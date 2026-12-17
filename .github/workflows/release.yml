@@ -32,8 +32,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
 
-      - name: Check that the committed dist is up to date
-        run: git diff --exit-code -- dist
-
       # The build already ran, so skip prepublishOnly
       - run: npm publish --ignore-scripts
